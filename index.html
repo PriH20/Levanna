@@ -1,219 +1,603 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Levanna</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T21Z9NXM3Y"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="UTF-8">
 
-  gtag('config', 'G-T21Z9NXM3Y');
-</script>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Levanna, jabones artesanales elaborados con ingredientes naturales."
+  >
+
+  <title>Levanna | Jabones artesanales</title>
+
+  <!-- TIPOGRAFÍAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GOOGLE ANALYTICS -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-TZ1Z9NXM3Y">
+  </script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-TZ1Z9NXM3Y");
+  </script>
 </head>
 
 <body>
 
-<header>
-  <div class="logo-container">
-    <img src="images/Logo.png" alt="Levanna Logo" class="logo">
-  </div>
-
-  <button id="menuBtn" class="menu-btn">☰</button>
-
-  <div id="menu" class="menu">
-    <a href="#inicio">Inicio</a>
-    <a href="#productos">Productos</a>
-    <a href="#beneficios">Beneficios</a>
-    <a href="#paquetes">Paquetes</a>
-    <a href="#contacto">Contacto</a>
-  </div>
-
-  <div class="cart-icon" id="cartBtn">
-    🛒 <span id="cartCount">0</span>
-  </div>
-</header>
-
-<section class="hero" id="inicio">
-  <video autoplay muted loop playsinline class="hero-video">
-    <source src="video.mp4" type="video/mp4">
-
-
-  <div class="hero-content">
-    <h1>LEVANNA</h1>
-    <p class="frase">Sensación fresca, <br>
-        piel al natural</p>
-
-        <a href="#productos" class="hero-btn">Ver catalogo</a>
-  </div>
-
-</section>
-
-<section class="quote">
-  🌿 Sensación fresca, piel al natural
-</section>
-
-<section id="productos">
-  <h2>Nuestra Colección</h2>
-
-<input
-type="text"
-id="searchInput"
-placeholder="Buscar jabón..."
-class="search-box">
-  <div class="products">
-
-    <div class="product-card">
-      <img src="images/Lavanda.jpg"> 
-      <h3>Jabón de Lavanda</h3>
-      <p>Relajante y Aromático.</p>
-      <div class="price">$80</div>
-      <button onclick="addToCart('Jabón de Lavanda',80)">Agregar al carrito</button>
+  <!-- BARRA SUPERIOR -->
+  <div class="top-bar">
+    <div class="top-bar-item">
+      <span>🚚</span>
+      <span>Envíos a todo México</span>
     </div>
 
-    <div class="product-card">
-      <img src="images/Avena-con-Miel.jpg">
-      <h3>Avena con Miel</h3>
-      <p>Nutrición y suavidad.</p>
-      <div class="price">$80</div>
-      <button onclick="addToCart('Avena con Miel',80)">Agregar al carrito</button>
+    <div class="top-bar-item">
+      <span>🌿</span>
+      <span>Hechos con ingredientes naturales</span>
     </div>
 
-    <div class="product-card">
-      <img src="images/Cafe-con-Canela.jpg">
-      <h3>Café con Canela</h3>
-      <p>Exfoliación Natural.</p>
-      <div class="price">$80</div>
-      <button onclick="addToCart('Café con Canela',80)">Agregar al carrito</button>
+    <div class="top-socials" aria-label="Redes sociales">
+      <span>◎</span>
+      <span>f</span>
+      <span>◉</span>
     </div>
-
-    <div class="product-card">
-      <img src="images/Curcuma.jpg">
-      <h3>Cúrcuma</h3>
-      <p>Frescura y bienestar.</p>
-      <div class="price">$80</div>
-      <button onclick="addToCart('Cúrcuma',80)">Agregar al carrito</button>
-    </div>
-
-    <div class="product-card">
-      <img src="images/Corazon.jpg">
-      <h3>Corazón</h3>
-      <p>Edición Especial.</p>
-      <div class="price">$80</div>
-      <button onclick="addToCart('Corazón',80)">Agregar al carrito</button>
-    </div>
-
-    <div class="product-card">
-      <img src="images/Terapeutico2.jpg">
-      <h3>Terapéutico</h3>
-      <p>Bienestar para tu día.</p>
-      <div class="price">$80</div>
-      <button onclick="addToCart('Terapéutico',80)">Agregar al carrito</button>
-    </div>
-
-  </div>
-</section>
-
-<section id="beneficios" class="benefits">
-  <h2>¿Por qué Levanna?</h2>
-  <div class="benefit">🌿 Ingredientes seleccionados</div>
-  <div class="benefit">✨ Elaboración Artesanal</div>
-  <div class="benefit">🪻 Aromas Relajantes</div>
-  <div class="benefit">🤍 Cuidado para tu piel</div>
-</section>
-
-<div id="cartPanel" class="cart-panel">
-  <h2>Tu Pedido</h2>
-  <div id="cartItems"></div>
-  <h3 id="cartTotal">Total: $0</h3>
-  <button id="whatsappBtn">Pedir por WhatsApp</button>
-</div>
-<section class="gallery">
-
-<h2>Galería Levanna</h2>
-
-<div class="gallery-container">
-
-<img src="images/Lavanda.jpg">
-<img src="images/Avena-con-miel.jpg">
-<img src="images/Cafe-con-canela.jpg">
-<img src="images/Curcuma.jpg">
-<img src="images/Corazon.jpg">
-<img src="images/Terapeutico2.jpg">
-
-</div>
-
-</section>
-
-<section class="promos">
-
-<h2>Promociones</h2>
-
-<div class="promo-card">
-🌿 2 Jabones por $150
-</div>
-
-<div class="promo-card">
-🪻 3 Jabones por $220
-</div>
-
-<div class="promo-card">
-✨ 6 Jabones por $400
-</div>
-
-</section>
-<section class="packs" id="paquetes">
-  <h2>Paquetes Levanna</h2>
-
-  <div class="pack-card">
-    <h3>Pack Relajación</h3>
-    <p>Lavanda + Terapéutico</p>
-    <div class="price">$150</div>
-    <button onclick="addToCart('Pack Relajación',150)">Agregar al carrito</button>
   </div>
 
-  <div class="pack-card">
-    <h3>Pack Natural</h3>
-    <p>Avena con Miel + Café con Canela + Cúrcuma</p>
-    <div class="price">$220</div>
-    <button onclick="addToCart('Pack Natural',220)">Agregar al carrito</button>
-  </div>
-</section>
+  <!-- ENCABEZADO -->
+  <header class="main-header">
 
-<section class="reviews">
-  <h2>Opiniones</h2>
+    <a href="#inicio" class="logo-link">
+      <img
+        src="images/Logo.png"
+        alt="Logo Levanna"
+        class="logo"
+      >
+    </a>
 
-  <div class="review">★★★★★<br>“Me encantó el aroma y la suavidad que deja.”</div>
-  <div class="review">★★★★★<br>“Excelente para regalo.”</div>
-  <div class="review">★★★★★<br>“El jabón de lavanda es mi favorito.”</div>
-</section>
+    <nav id="menu" class="main-menu">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
 
-<section class="info">
-  <h2>Contacto</h2>
-  <p>📍 León, Guanajuato</p>
-  <p>🕘 Lunes a Domingo · 9:00 AM - 8:00 PM</p>
-  <p>📱 WhatsApp: +52 477 635 8516</p>
-</section>
+    <div class="header-actions">
 
-<a href="https://wa.me/524776358516" class="whatsapp-float">
-💬
-</a>
-<section id="contacto" class="footer">
+      <button
+        id="cartBtn"
+        class="cart-btn"
+        type="button"
+        aria-label="Abrir carrito"
+      >
+        <span class="cart-symbol">🛒</span>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+
+      <button
+        id="menuBtn"
+        class="menu-btn"
+        type="button"
+        aria-label="Abrir menú"
+      >
+        ☰
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        class="hero-video"
+      >
+        <source src="video.mp4" type="video/mp4">
+
+        Tu navegador no puede reproducir este video.
+      </video>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <h1>LEVANNA</h1>
+
+        <p class="signature">
+          by Irene Herrera
+        </p>
+
+        <div class="hero-divider">
+          <span></span>
+          <strong>🌿</strong>
+          <span></span>
+        </div>
+
+        <p class="hero-slogan">
+          Sensación fresca,<br>
+          piel al natural.
+        </p>
+
+        <a href="#productos" class="catalog-btn">
+          🌿 Ver catálogo
+        </a>
+      </div>
+
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="products-section" id="productos">
+
+      <div class="section-heading">
+        <p class="eyebrow">
+          🌿 Nuestros jabones
+        </p>
+
+        <h2>Naturaleza que cuida de ti</h2>
+
+        <p class="section-description">
+          Ingredientes naturales que nutren, protegen y embellecen tu piel.
+        </p>
+      </div>
+
+      <div class="search-container">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="Buscar jabón..."
+          autocomplete="off"
+          aria-label="Buscar jabón"
+        >
+
+        <span class="search-icon">⌕</span>
+      </div>
+
+      <div class="products">
+
+        <!-- LAVANDA -->
+        <article class="product-card">
+
+          <span class="product-badge">
+            Más vendido
+          </span>
+
+          <img
+            src="images/Lavanda.jpg"
+            alt="Jabón de Lavanda"
+          >
+
+          <div class="product-info">
+            <h3>Lavanda</h3>
+
+            <p>
+              Relajante<br>
+              y aromático
+            </p>
+
+            <div class="price">$80</div>
+
+            <button
+              type="button"
+              onclick="addToCart('Lavanda', 80)"
+            >
+              Agregar 🛒
+            </button>
+          </div>
+
+        </article>
+
+        <!-- AVENA -->
+        <article class="product-card">
+
+          <img
+            src="images/Avena-con-miel.jpg"
+            alt="Jabón de Avena con Miel"
+          >
+
+          <div class="product-info">
+            <h3>Avena con Miel</h3>
+
+            <p>
+              Nutrición<br>
+              y suavidad
+            </p>
+
+            <div class="price">$80</div>
+
+            <button
+              type="button"
+              onclick="addToCart('Avena con Miel', 80)"
+            >
+              Agregar 🛒
+            </button>
+          </div>
+
+        </article>
+
+        <!-- CAFÉ -->
+        <article class="product-card">
+
+          <img
+            src="images/Cafe-con-Canela.jpg"
+            alt="Jabón de Café con Canela"
+          >
+
+          <div class="product-info">
+            <h3>Café con Canela</h3>
+
+            <p>
+              Exfoliación<br>
+              natural
+            </p>
+
+            <div class="price">$80</div>
+
+            <button
+              type="button"
+              onclick="addToCart('Café con Canela', 80)"
+            >
+              Agregar 🛒
+            </button>
+          </div>
+
+        </article>
+
+        <!-- CÚRCUMA -->
+        <article class="product-card">
+
+          <img
+            src="images/Curcuma.jpg"
+            alt="Jabón de Cúrcuma"
+          >
+
+          <div class="product-info">
+            <h3>Cúrcuma</h3>
+
+            <p>
+              Frescura y<br>
+              bienestar
+            </p>
+
+            <div class="price">$80</div>
+
+            <button
+              type="button"
+              onclick="addToCart('Cúrcuma', 80)"
+            >
+              Agregar 🛒
+            </button>
+          </div>
+
+        </article>
+
+        <!-- CORAZÓN -->
+        <article class="product-card">
+
+          <span class="product-badge">
+            Nuevo
+          </span>
+
+          <img
+            src="images/Corazon.jpg"
+            alt="Jabón en forma de corazón"
+          >
+
+          <div class="product-info">
+            <h3>Corazón</h3>
+
+            <p>
+              Edición<br>
+              especial
+            </p>
+
+            <div class="price">$80</div>
+
+            <button
+              type="button"
+              onclick="addToCart('Corazón', 80)"
+            >
+              Agregar 🛒
+            </button>
+          </div>
+
+        </article>
+
+        <!-- TERAPÉUTICO -->
+        <article class="product-card">
+
+          <img
+            src="images/Terapeutico2.jpg"
+            alt="Jabón Terapéutico"
+          >
+
+          <div class="product-info">
+            <h3>Terapéutico</h3>
+
+            <p>
+              Bienestar<br>
+              para tu día
+            </p>
+
+            <div class="price">$80</div>
+
+            <button
+              type="button"
+              onclick="addToCart('Terapéutico', 80)"
+            >
+              Agregar 🛒
+            </button>
+          </div>
+
+        </article>
+
+      </div>
+
+      <a href="#productos" class="all-products-btn">
+        Ver todos los jabones
+      </a>
+
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits" id="beneficios">
+
+      <article class="benefit-card">
+        <div class="benefit-icon">🌿</div>
+
+        <div>
+          <h3>Ingredientes Naturales</h3>
+
+          <p>
+            Solo lo mejor de la naturaleza para tu piel.
+          </p>
+        </div>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">🐰</div>
+
+        <div>
+          <h3>Libre de Crueldad</h3>
+
+          <p>
+            No testeamos en animales, solo amor.
+          </p>
+        </div>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">🤲</div>
+
+        <div>
+          <h3>Hecho a Mano</h3>
+
+          <p>
+            Cada jabón es único, hecho con dedicación.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- OPINIONES -->
+    <section class="reviews" id="opiniones">
+
+      <div class="section-heading">
+        <p class="eyebrow">
+          Lo que dicen nuestras clientas
+        </p>
+
+        <h2>Opiniones que nos inspiran</h2>
+      </div>
+
+      <div class="reviews-grid">
+
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+
+          <p>
+            “Los jabones huelen increíble y se sienten naturales.”
+          </p>
+
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+
+            <div>
+              <strong>Mariana G.</strong>
+              <span>León, Guanajuato</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+
+          <p>
+            “Mi piel sensible ha mejorado mucho desde que los uso.”
+          </p>
+
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+
+            <div>
+              <strong>Andrea R.</strong>
+              <span>Querétaro</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+
+          <p>
+            “Excelente para regalo, se ve muy elegante.”
+          </p>
+
+          <div class="review-author">
+            <div class="review-avatar">S</div>
+
+            <div>
+              <strong>Sofía L.</strong>
+              <span>Puebla</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CUPÓN -->
+    <section class="discount-section">
+
+      <div class="nature-message">
+        <h2>
+          Respira profundo,<br>
+          relájate y disfruta el<br>
+          poder de lo natural.
+        </h2>
+
+        <div class="small-divider">
+          <span></span>
+          🌿
+          <span></span>
+        </div>
+      </div>
+
+      <div class="coupon-card">
+        <div class="gift-icon">🎁</div>
+
+        <div class="coupon-content">
+          <h3>10% de descuento</h3>
+
+          <p>en tu primera compra</p>
+
+          <button
+            type="button"
+            class="coupon-btn"
+            data-coupon="LEVANNA10"
+          >
+            Usar cupón: LEVANNA10
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+
+    <div class="footer-brand">
+      <h2>LEVANNA</h2>
+
+      <p>by Irene Herrera</p>
+
+      <span>
+        Sensación fresca,<br>
+        piel al natural.
+      </span>
+    </div>
+
+    <div class="footer-column">
+      <h3>Enlaces</h3>
+
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contacto</h3>
+
+      <p>📍 León, Guanajuato</p>
+      <p>📱 +52 477 635 8516</p>
+      <p>💬 Pedidos por WhatsApp</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Envíos y pagos</h3>
+
+      <p>🚚 Envíos a todo México</p>
+      <p>🔒 Pago seguro</p>
+      <p>🤍 Atención personalizada</p>
+    </div>
+
+  </footer>
+
+  <!-- CARRITO -->
+  <aside id="cartPanel" class="cart-panel">
+
+    <button
+      id="closeCartBtn"
+      class="close-cart"
+      type="button"
+      aria-label="Cerrar carrito"
+    >
+      ✕
+    </button>
+
+    <h2>Tu pedido</h2>
+
+    <div id="cartItems"></div>
+
+    <h3 id="cartTotal">
+      Total: $0
+    </h3>
+
+    <button
+      id="whatsappBtn"
+      type="button"
+      class="checkout-btn"
+    >
+      Pedir por WhatsApp
+    </button>
+
+  </aside>
+
+  <!-- WHATSAPP FLOTANTE -->
   <a
-href="https://maps.google.com"
-class="location-btn"
-target="_blank">
-📍 Ver ubicación
-</a>
-  <h2>LEVANNA</h2>
-  <p>Bienestar que puedes sentir.</p>
-</section>
+    href="https://wa.me/524776358516"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+  >
+    💬
+  </a>
 
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
