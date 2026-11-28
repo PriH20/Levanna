@@ -1,449 +1,991 @@
-/* =====================================================
+/* =====================================
    LEVANNA
-   Carrito, buscador, menú, cupón y Analytics
-===================================================== */
+   INTERACCIONES PRINCIPALES
+===================================== */
+
+
+/* =====================================
+   MENÚ HAMBURGUESA
+===================================== */
+
+const menuBtn =
+    document.getElementById("menuBtn");
+
+const mainMenu =
+    document.getElementById("mainMenu");
+
+
+menuBtn.addEventListener(
+    "click",
+    () => {
+
+        const isOpen =
+            mainMenu.classList.toggle("show");
+
+
+        menuBtn.classList.toggle(
+            "open",
+            isOpen
+        );
+
+
+        menuBtn.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+    }
+);
+
+
+/* =====================================
+   CERRAR MENÚ AL ELEGIR UNA OPCIÓN
+===================================== */
+
+const menuLinks =
+    mainMenu.querySelectorAll("a");
+
+
+menuLinks.forEach(link => {
+
+    link.addEventListener(
+        "click",
+        () => {
+
+            mainMenu.classList.remove(
+                "show"
+            );
+
+            menuBtn.classList.remove(
+                "open"
+            );
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+    );
+
+});
+
+
+/* =====================================
+   BOTÓN VER CATÁLOGO
+===================================== */
+
+const catalogBtn =
+    document.getElementById("catalogBtn");
+
+const catalogList =
+    document.getElementById("catalogList");
+
+
+catalogBtn.addEventListener(
+    "click",
+    () => {
+
+        const isOpen =
+            catalogList.classList.toggle(
+                "show"
+            );
+
+
+        catalogBtn.classList.toggle(
+            "open",
+            isOpen
+        );
+
+
+        catalogBtn.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+    }
+);
+
+
+/* =====================================
+   CERRAR CATÁLOGO AL ELEGIR CATEGORÍA
+===================================== */
+
+const catalogLinks =
+    catalogList.querySelectorAll("a");
+
+
+catalogLinks.forEach(link => {
+
+    link.addEventListener(
+        "click",
+        () => {
+
+            catalogList.classList.remove(
+                "show"
+            );
+
+            catalogBtn.classList.remove(
+                "open"
+            );
+
+            catalogBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+    );
+
+});
+
+
+/* =====================================
+   CERRAR MENÚ AL TOCAR FUERA
+===================================== */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const clickedMenu =
+            mainMenu.contains(
+                event.target
+            );
+
+        const clickedMenuButton =
+            menuBtn.contains(
+                event.target
+            );
+
+
+        if (
+            !clickedMenu &&
+            !clickedMenuButton
+        ) {
+
+            mainMenu.classList.remove(
+                "show"
+            );
+
+            menuBtn.classList.remove(
+                "open"
+            );
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   CARRITO LEVANNA
+===================================== */
 
 let cart = [];
 
-/* =====================================================
-   ELEMENTOS
-===================================================== */
 
-const cartBtn = document.getElementById("cartBtn");
-const cartPanel = document.getElementById("cartPanel");
-const closeCartBtn = document.getElementById("closeCartBtn");
+/* =====================================
+   ELEMENTOS DEL CARRITO
+===================================== */
 
-const cartItems = document.getElementById("cartItems");
-const cartTotal = document.getElementById("cartTotal");
-const cartCount = document.getElementById("cartCount");
+const cartBtn =
+    document.getElementById("cartBtn");
 
-const whatsappBtn = document.getElementById("whatsappBtn");
+const cartPanel =
+    document.getElementById("cartPanel");
 
-const menuBtn = document.getElementById("menuBtn");
-const menu = document.getElementById("menu");
+const closeCartBtn =
+    document.getElementById(
+        "closeCartBtn"
+    );
 
-const searchInput = document.getElementById("searchInput");
-const productCards = document.querySelectorAll(".product-card");
+const cartOverlay =
+    document.getElementById(
+        "cartOverlay"
+    );
 
-const menuLinks = document.querySelectorAll(".main-menu a");
-const couponBtn = document.querySelector(".coupon-btn");
+const cartItems =
+    document.getElementById(
+        "cartItems"
+    );
 
-/* =====================================================
-   ANALYTICS
-===================================================== */
+const cartCount =
+    document.getElementById(
+        "cartCount"
+    );
 
-function sendAnalyticsEvent(eventName, eventData = {}) {
-  if (typeof gtag === "function") {
-    gtag("event", eventName, eventData);
-  }
-}
+const cartTotal =
+    document.getElementById(
+        "cartTotal"
+    );
 
-/* =====================================================
-   GUARDAR Y CARGAR CARRITO
-===================================================== */
+const checkoutBtn =
+    document.getElementById(
+        "checkoutBtn"
+    );
+
+const addCartButtons =
+    document.querySelectorAll(
+        ".add-cart-btn"
+    );
+
+
+/* =====================================
+   GUARDAR CARRITO
+===================================== */
 
 function saveCart() {
-  localStorage.setItem("levannaCart", JSON.stringify(cart));
+
+    localStorage.setItem(
+        "levannaCart",
+        JSON.stringify(cart)
+    );
+
 }
+
+
+/* =====================================
+   CARGAR CARRITO
+===================================== */
 
 function loadCart() {
-  try {
-    const savedCart = localStorage.getItem("levannaCart");
+
+    const savedCart =
+        localStorage.getItem(
+            "levannaCart"
+        );
+
 
     if (savedCart) {
-      const parsedCart = JSON.parse(savedCart);
 
-      if (Array.isArray(parsedCart)) {
-        cart = parsedCart;
-      }
+        try {
+
+            const parsedCart = JSON.parse(savedCart);
+
+            const currentPrices = new Map(
+                Array.from(
+                    document.querySelectorAll(".add-cart-btn")
+                ).map(button => [
+                    button.dataset.name,
+                    Number(button.dataset.price)
+                ])
+            );
+
+            cart = Array.isArray(parsedCart)
+                ? parsedCart
+                    .filter(item => item && typeof item.name === "string")
+                    .map(item => ({
+                        name: item.name,
+                        price: currentPrices.has(item.name)
+                            ? currentPrices.get(item.name)
+                            : Number(item.price) || 0,
+                        quantity: Math.max(
+                            1,
+                            Math.floor(Number(item.quantity) || 1)
+                        )
+                    }))
+                : [];
+
+            saveCart();
+
+        } catch (error) {
+
+            cart = [];
+
+        }
+
     }
-  } catch (error) {
-    console.error("No se pudo cargar el carrito:", error);
-    cart = [];
-  }
 
-  updateCart();
+
+    updateCart();
+
 }
 
-/* =====================================================
-   AGREGAR PRODUCTO
-===================================================== */
 
-function addToCart(name, price) {
-  const existingProduct = cart.find(item => item.name === name);
-
-  if (existingProduct) {
-    existingProduct.quantity += 1;
-  } else {
-    cart.push({
-      name,
-      price,
-      quantity: 1
-    });
-  }
-
-  saveCart();
-  updateCart();
-  openCart();
-
-  sendAnalyticsEvent("agregar_carrito", {
-    producto: name,
-    precio: price,
-    moneda: "MXN"
-  });
-}
-
-/* =====================================================
-   ACTUALIZAR CARRITO
-===================================================== */
-
-function updateCart() {
-  if (!cartItems || !cartTotal || !cartCount) {
-    return;
-  }
-
-  cartItems.innerHTML = "";
-
-  let total = 0;
-  let count = 0;
-
-  if (cart.length === 0) {
-    cartItems.innerHTML = `
-      <div class="empty-cart">
-        <p>Tu carrito está vacío.</p>
-        <span>Agrega tus jabones favoritos 🌿</span>
-      </div>
-    `;
-  }
-
-  cart.forEach((item, index) => {
-    const subtotal = item.price * item.quantity;
-
-    total += subtotal;
-    count += item.quantity;
-
-    const cartItem = document.createElement("div");
-    cartItem.className = "cart-item";
-
-    cartItem.innerHTML = `
-      <p>
-        <strong>${item.name}</strong>
-      </p>
-
-      <p>
-        $${item.price} × ${item.quantity}
-      </p>
-
-      <p>
-        Subtotal: $${subtotal}
-      </p>
-
-      <div class="cart-item-actions">
-        <button
-          type="button"
-          onclick="decreaseItem(${index})"
-          aria-label="Disminuir cantidad"
-        >
-          −
-        </button>
-
-        <button
-          type="button"
-          onclick="increaseItem(${index})"
-          aria-label="Aumentar cantidad"
-        >
-          +
-        </button>
-
-        <button
-          type="button"
-          onclick="removeItem(${index})"
-          aria-label="Quitar producto"
-        >
-          Quitar
-        </button>
-      </div>
-    `;
-
-    cartItems.appendChild(cartItem);
-  });
-
-  cartTotal.textContent = `Total: $${total}`;
-  cartCount.textContent = count;
-}
-
-/* =====================================================
-   CAMBIAR CANTIDADES
-===================================================== */
-
-function increaseItem(index) {
-  if (!cart[index]) {
-    return;
-  }
-
-  cart[index].quantity += 1;
-
-  saveCart();
-  updateCart();
-}
-
-function decreaseItem(index) {
-  if (!cart[index]) {
-    return;
-  }
-
-  if (cart[index].quantity > 1) {
-    cart[index].quantity -= 1;
-  } else {
-    cart.splice(index, 1);
-  }
-
-  saveCart();
-  updateCart();
-}
-
-function removeItem(index) {
-  if (!cart[index]) {
-    return;
-  }
-
-  const removedProduct = cart[index].name;
-
-  cart.splice(index, 1);
-
-  saveCart();
-  updateCart();
-
-  sendAnalyticsEvent("quitar_carrito", {
-    producto: removedProduct
-  });
-}
-
-/* =====================================================
-   ABRIR Y CERRAR CARRITO
-===================================================== */
+/* =====================================
+   ABRIR CARRITO
+===================================== */
 
 function openCart() {
-  if (!cartPanel) {
-    return;
-  }
 
-  cartPanel.classList.add("show");
-  document.body.classList.add("cart-open");
+    cartPanel.classList.add(
+        "show"
+    );
+
+    cartOverlay.classList.add(
+        "show"
+    );
+
+    cartPanel.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+
 }
+
+
+/* =====================================
+   CERRAR CARRITO
+===================================== */
 
 function closeCart() {
-  if (!cartPanel) {
-    return;
-  }
 
-  cartPanel.classList.remove("show");
-  document.body.classList.remove("cart-open");
+    cartPanel.classList.remove(
+        "show"
+    );
+
+    cartOverlay.classList.remove(
+        "show"
+    );
+
+    cartPanel.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.style.overflow =
+        "";
+
 }
 
-if (cartBtn) {
-  cartBtn.addEventListener("click", () => {
-    if (cartPanel.classList.contains("show")) {
-      closeCart();
-    } else {
-      openCart();
-    }
-  });
-}
 
-if (closeCartBtn) {
-  closeCartBtn.addEventListener("click", closeCart);
-}
+/* =====================================
+   ABRIR / CERRAR CARRITO
+===================================== */
 
-/* Cerrar carrito con la tecla Escape */
+cartBtn.addEventListener(
+    "click",
+    openCart
+);
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeCart();
 
-    if (menu) {
-      menu.classList.remove("show");
-    }
-  }
+closeCartBtn.addEventListener(
+    "click",
+    closeCart
+);
+
+
+cartOverlay.addEventListener(
+    "click",
+    closeCart
+);
+
+
+/* =====================================
+   AGREGAR PRODUCTO AL CARRITO
+===================================== */
+
+addCartButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            const name =
+                button.dataset.name;
+
+            const price =
+                Number(
+                    button.dataset.price
+                );            const existingProduct =
+                cart.find(
+                    item =>
+                        item.name === name
+                );
+
+
+            if (existingProduct) {
+
+                existingProduct.quantity +=
+                    1;
+
+            } else {
+
+                cart.push({
+
+                    name: name,
+
+                    price: price,
+
+                    quantity: 1
+
+                });
+
+            }
+
+
+            saveCart();
+
+            updateCart();
+
+            openCart();
+
+        }
+    );
+
 });
 
-/* =====================================================
-   MENÚ DEL CELULAR
-===================================================== */
 
-if (menuBtn && menu) {
-  menuBtn.addEventListener("click", () => {
-    menu.classList.toggle("show");
-  });
-}
+/* =====================================
+   ACTUALIZAR CARRITO
+===================================== */
 
-/* Cerrar el menú después de seleccionar una sección */
+function updateCart() {
 
-menuLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    if (menu) {
-      menu.classList.remove("show");
-    }
-  });
-});
+    cartItems.innerHTML = "";
 
-/* =====================================================
-   BUSCADOR
-===================================================== */
-
-let searchTimer;
-
-if (searchInput) {
-  searchInput.addEventListener("input", () => {
-    const searchText = searchInput.value
-      .trim()
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-
-    let visibleProducts = 0;
-
-    productCards.forEach(card => {
-      const productTitle = card.querySelector("h3");
-
-      if (!productTitle) {
-        return;
-      }
-
-      const normalizedName = productTitle.textContent
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-
-      const matchesSearch = normalizedName.includes(searchText);
-
-      card.style.display = matchesSearch ? "flex" : "none";
-
-      if (matchesSearch) {
-        visibleProducts += 1;
-      }
-    });
-
-    clearTimeout(searchTimer);
-
-    if (searchText.length >= 2) {
-      searchTimer = setTimeout(() => {
-        sendAnalyticsEvent("buscar_producto", {
-          texto_busqueda: searchText,
-          resultados: visibleProducts
-        });
-      }, 700);
-    }
-  });
-}
-
-/* =====================================================
-   CUPÓN
-===================================================== */
-
-if (couponBtn) {
-  couponBtn.addEventListener("click", async () => {
-    const couponCode =
-      couponBtn.dataset.coupon || "LEVANNA10";
-
-    try {
-      await navigator.clipboard.writeText(couponCode);
-
-      couponBtn.textContent = "¡Cupón copiado!";
-    } catch (error) {
-      couponBtn.textContent = `Cupón: ${couponCode}`;
-    }
-
-    sendAnalyticsEvent("usar_cupon", {
-      cupon: couponCode
-    });
-
-    setTimeout(() => {
-      couponBtn.textContent = `Usar cupón: ${couponCode}`;
-    }, 2200);
-  });
-}
-
-/* =====================================================
-   PEDIDO POR WHATSAPP
-===================================================== */
-
-if (whatsappBtn) {
-  whatsappBtn.addEventListener("click", () => {
-    if (cart.length === 0) {
-      alert("Tu carrito está vacío.");
-      return;
-    }
 
     let total = 0;
 
-    const orderLines = cart.map(item => {
-      const subtotal = item.price * item.quantity;
+    let totalProducts = 0;
 
-      total += subtotal;
 
-      return `• ${item.name} x${item.quantity} = $${subtotal}`;
-    });
+    /* CARRITO VACÍO */
 
-    const message = [
-      "Hola, quiero hacer este pedido de Levanna:",
-      "",
-      ...orderLines,
-      "",
-      `Total: $${total}`,
-      "",
-      "Nombre:",
-      "Dirección o punto de entrega:",
-      "Forma de pago:"
-    ].join("\n");
+    if (cart.length === 0) {
 
-    sendAnalyticsEvent("pedido_whatsapp", {
-      valor: total,
-      moneda: "MXN",
-      cantidad_productos: cart.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-      )
-    });
+        cartItems.innerHTML = `
+            <div class="empty-cart">
 
-    const phone = "524776358516";
-    const whatsappUrl =
-      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                <span>
+                    🌿
+                </span>
 
-    window.open(whatsappUrl, "_blank");
-  });
+                <p>
+                    Tu carrito está vacío.
+                </p>
+
+            </div>
+        `;
+
+    }
+
+
+    /* PRODUCTOS */
+
+    cart.forEach(
+        (item, index) => {
+
+            const subtotal =
+                item.price *
+                item.quantity;
+
+
+            total += subtotal;
+
+            totalProducts +=
+                item.quantity;
+
+
+            const cartItem =
+                document.createElement(
+                    "div"
+                );
+
+
+            cartItem.className =
+                "cart-item";
+
+
+            cartItem.innerHTML = `
+
+                <div class="cart-item-info">
+
+                    <h3>
+                        ${item.name}
+                    </h3>
+
+                    <p>
+                        $${item.price}
+                        por 100 g
+                    </p>
+
+                    <strong>
+                        $${subtotal}
+                    </strong>
+
+                </div>
+
+
+                <div class="cart-item-controls">
+
+                    <button
+                        type="button"
+                        aria-label="Disminuir cantidad"
+                        onclick="decreaseItem(${index})"
+                    >
+                        −
+                    </button>
+
+
+                    <span>
+                        ${item.quantity}
+                    </span>
+
+
+                    <button
+                        type="button"
+                        aria-label="Aumentar cantidad"
+                        onclick="increaseItem(${index})"
+                    >
+                        +
+                    </button>
+
+
+                    <button
+                        class="remove-cart-item"
+                        type="button"
+                        aria-label="Eliminar producto"
+                        onclick="removeItem(${index})"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            `;
+
+
+            cartItems.appendChild(
+                cartItem
+            );
+
+        }
+    );
+
+
+    /* CONTADOR */
+
+    cartCount.textContent =
+        totalProducts;
+
+
+    /* TOTAL */
+
+    cartTotal.textContent =
+        `$${total}`;
+
 }
 
-/* =====================================================
-   MEDIR DESPLAZAMIENTO
-===================================================== */
 
-let scrollEventSent = false;
+/* =====================================
+   AUMENTAR PRODUCTO
+===================================== */
 
-window.addEventListener("scroll", () => {
-  const pageHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
+function increaseItem(index) {
 
-  if (pageHeight <= 0) {
-    return;
-  }
+    if (!cart[index]) {
 
-  const scrollPercentage =
-    Math.round((window.scrollY / pageHeight) * 100);
+        return;
 
-  if (scrollPercentage >= 90 && !scrollEventSent) {
-    scrollEventSent = true;
+    }
 
-    sendAnalyticsEvent("pagina_completa", {
-      porcentaje: scrollPercentage
-    });
-  }
+
+    cart[index].quantity += 1;
+
+
+    saveCart();
+
+    updateCart();
+
+}
+
+
+/* =====================================
+   DISMINUIR PRODUCTO
+===================================== */
+
+function decreaseItem(index) {
+
+    if (!cart[index]) {
+
+        return;
+
+    }
+
+
+    if (
+        cart[index].quantity > 1    ) {
+
+        cart[index].quantity -= 1;
+
+    } else {
+
+        cart.splice(
+            index,
+            1
+        );
+
+    }
+
+
+    saveCart();
+
+    updateCart();
+
+}
+
+
+/* =====================================
+   ELIMINAR PRODUCTO
+===================================== */
+
+function removeItem(index) {
+
+    if (!cart[index]) {
+
+        return;
+
+    }
+
+
+    cart.splice(
+        index,
+        1
+    );
+
+
+    saveCart();
+
+    updateCart();
+
+}
+
+
+/* =====================================
+   ENVIAR PEDIDO POR WHATSAPP
+===================================== */
+
+checkoutBtn.addEventListener(
+    "click",
+    () => {
+
+        if (cart.length === 0) {
+
+            alert(
+                "Tu carrito está vacío."
+            );
+
+            return;
+
+        }
+
+
+        let total = 0;
+
+
+        let message =
+            "Hola, quiero realizar el siguiente pedido en Levanna:\n\n";
+
+
+        cart.forEach(item => {
+
+            const subtotal =
+                item.price *
+                item.quantity;
+
+
+            total += subtotal;
+
+
+            message +=
+                `• ${item.name}\n`;
+
+            message +=
+                `Cantidad: ${item.quantity} unidad(es) de 100 g\n`;
+
+            message +=
+                `Precio: $${item.price} por cada 100 g\n`;
+
+            message +=
+                `Subtotal: $${subtotal}\n\n`;
+
+        });
+
+
+        message +=
+            `TOTAL: $${total}\n\n`;
+
+        message +=
+            "Quedo pendiente para confirmar disponibilidad y entrega.";
+
+
+        const whatsappNumber =
+            "524776358516";
+
+
+        const whatsappURL =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+
+        window.open(
+            whatsappURL,
+            "_blank"
+        );
+
+    }
+);
+
+
+/* =====================================
+   TECLA ESC
+===================================== */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key !==
+            "Escape"
+        ) {
+
+            return;
+
+        }
+
+
+        /* CERRAR MENÚ */
+
+        mainMenu.classList.remove(
+            "show"
+        );
+
+        menuBtn.classList.remove(
+            "open"
+        );
+
+        menuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+
+        /* CERRAR CATÁLOGO */
+
+        catalogList.classList.remove(
+            "show"
+        );
+
+        catalogBtn.classList.remove(
+            "open"
+        );
+
+        catalogBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+
+        /* CERRAR CARRITO */
+
+        closeCart();
+
+        /* CERRAR DETALLE DEL PRODUCTO */
+
+        closeProductDetails();
+
+    }
+);
+
+
+/* =====================================
+   DETALLE DE PRODUCTOS
+===================================== */
+
+const productButtons =
+    document.querySelectorAll(
+        ".details-btn"
+    );
+
+const productModal =
+    document.getElementById(
+        "productModal"
+    );
+
+const closeProductModal =
+    document.getElementById(
+        "closeProductModal"
+    );
+
+const productModalBackdrop =
+    productModal.querySelector(
+        ".product-modal-backdrop"
+    );
+
+const modalProductName =
+    document.getElementById(
+        "modalProductName"
+    );
+
+const modalProductDescription =
+    document.getElementById(
+        "modalProductDescription"
+    );
+
+const modalProductPrice =
+    document.getElementById(
+        "modalProductPrice"
+    );
+
+const modalAddBtn =
+    document.getElementById(
+        "modalAddBtn"
+    );
+
+
+let currentModalProduct = null;/* ABRIR DETALLE */
+
+productButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            const name =
+                button.dataset.name;
+
+            const price =
+                Number(
+                    button.dataset.price
+                );
+
+            const description =
+                button.dataset.description;
+
+
+            currentModalProduct = {
+                name,
+                price
+            };
+
+
+            modalProductName.textContent =
+                name;
+
+            modalProductPrice.textContent =
+                `$${price}`;
+
+            modalProductDescription.textContent =
+                description;
+
+
+            productModal.classList.add(
+                "show"
+            );
+
+            productModal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+    );
+
 });
 
-/* =====================================================
-   INICIAR
-===================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-  loadCart();
-});
+/* CERRAR DETALLE */
+
+function closeProductDetails() {
+
+    productModal.classList.remove(
+        "show"
+    );
+
+    productModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+closeProductModal.addEventListener(
+    "click",
+    closeProductDetails
+);
+
+
+productModalBackdrop.addEventListener(
+    "click",
+    closeProductDetails
+);
+
+
+/* =====================================
+   AGREGAR DESDE DETALLE
+===================================== */
+
+modalAddBtn.addEventListener(
+    "click",
+    () => {
+
+        if (!currentModalProduct) {
+
+            return;
+
+        }
+
+
+        const existingProduct =
+            cart.find(
+                item =>
+                    item.name ===
+                    currentModalProduct.name
+            );
+
+
+        if (existingProduct) {
+
+            existingProduct.quantity += 1;
+
+        } else {
+
+            cart.push({
+
+                name:
+                    currentModalProduct.name,
+
+                price:
+                    currentModalProduct.price,
+
+                quantity: 1
+
+            });
+
+        }
+
+
+        saveCart();
+
+        updateCart();
+
+        closeProductDetails();
+
+        openCart();
+
+    }
+);
+
+
+/* =====================================
+   INICIAR LEVANNA
+===================================== */
+
+loadCart();

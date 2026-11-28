@@ -1,596 +1,1902 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
+
 <head>
-  <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+    <meta charset="UTF-8">
 
-  <meta
-    name="description"
-    content="Levanna, jabones artesanales elaborados con ingredientes naturales."
-  >
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-  <title>Levanna | Jabones artesanales</title>
+    <meta
+        name="description"
+        content="Levanna, jabones artesanales para el cuidado de tu piel, celebraciones, temporadas y colecciones especiales."
+    >
 
-  <!-- TIPOGRAFÍAS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>
+        Levanna | Jabones Artesanales
+    </title>
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  >
+    <!-- =====================================
+         TIPOGRAFÍAS
+    ====================================== -->
 
-  <!-- ESTILOS -->
-  <link rel="stylesheet" href="style.css">
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
 
-  <!-- GOOGLE ANALYTICS -->
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-TZ1Z9NXM3Y">
-  </script>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
 
-  <script>
-    window.dataLayer = window.dataLayer || [];
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet"
+    >
 
-    function gtag() {
-      dataLayer.push(arguments);
-    }
 
-    gtag("js", new Date());
-    gtag("config", "G-TZ1Z9NXM3Y");
-  </script>
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
+
 
 <body>
 
-  <!-- BARRA SUPERIOR -->
-  <div class="top-bar">
-    <div class="top-bar-item">
-      <span>🚚</span>
-      <span>Envíos a todo México</span>
-    </div>
 
-    <div class="top-bar-item">
-      <span>🌿</span>
-      <span>Hechos con ingredientes naturales</span>
-    </div>
+    <!-- =====================================================
+         PRIMERA PANTALLA
+    ====================================================== -->
 
-    <div class="top-socials" aria-label="Redes sociales">
-      <span>◎</span>
-      <span>f</span>
-      <span>◉</span>
-    </div>
-  </div>
+    <section
+        class="welcome"
+        id="inicio"
+    >
 
-  <!-- ENCABEZADO -->
-  <header class="main-header">
 
-    <a href="#inicio" class="logo-link">
-      <img
-        src="images/Logo.png"
-        alt="Logo Levanna"
-        class="logo"
-      >
-    </a>
+        <!-- BOTÓN MENÚ -->
 
-    <nav id="menu" class="main-menu">
-      <a href="#inicio" class="active">Inicio</a>
-      <a href="#productos">Productos</a>
-      <a href="#beneficios">Beneficios</a>
-      <a href="#opiniones">Opiniones</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-
-    <div class="header-actions">
-
-      <button
-        id="cartBtn"
-        class="cart-btn"
-        type="button"
-        aria-label="Abrir carrito"
-      >
-        <span class="cart-symbol">🛒</span>
-        <span id="cartCount" class="cart-count">0</span>
-      </button>
-
-      <button
-        id="menuBtn"
-        class="menu-btn"
-        type="button"
-        aria-label="Abrir menú"
-      >
-        ☰
-      </button>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- PORTADA -->
-    <section class="hero" id="inicio">
-
-     <img
-        src="images/portada.jpg"
-        alt="portada de Levanna"
-        class="hero-image"
-      >       
-
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content">
-        <h1>LEVANNA</h1>
-
-        <p class="signature">
-          by Irene Herrera
-        </p>
-
-        <div class="hero-divider">
-          <span></span>
-          <strong>🌿</strong>
-          <span></span>
-        </div>
-
-        <p class="hero-slogan">
-          Sensación fresca,<br>
-          piel al natural.
-        </p>
-
-        <a href="#productos" class="catalog-btn">
-          🌿 Ver catálogo
-        </a>
-      </div>
-
-    </section>
-
-    <!-- PRODUCTOS -->
-    <section class="products-section" id="productos">
-
-      <div class="section-heading">
-        <p class="eyebrow">
-          🌿 Nuestros jabones
-        </p>
-
-        <h2>Naturaleza que cuida de ti</h2>
-
-        <p class="section-description">
-          Ingredientes naturales que nutren, protegen y embellecen tu piel.
-        </p>
-      </div>
-
-      <div class="search-container">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-box"
-          placeholder="Buscar jabón..."
-          autocomplete="off"
-          aria-label="Buscar jabón"
+        <button
+            id="menuBtn"
+            class="menu-btn"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
         >
 
-        <span class="search-icon">⌕</span>
-      </div>
+            <span></span>
+            <span></span>
+            <span></span>
 
-      <div class="products">
+        </button>
 
-        <!-- LAVANDA -->
-        <article class="product-card">
 
-          <span class="product-badge">
-            Más vendido
-          </span>
+        <!-- MENÚ PRINCIPAL -->
 
-          <img
-            src="images/Lavanda.jpg"
-            alt="Jabón de Lavanda"
-          >
+        <nav
+            id="mainMenu"
+            class="main-menu"
+        >
 
-          <div class="product-info">
-            <h3>Lavanda</h3>
+            <a href="#inicio">
+                Inicio
+            </a>
 
-            <p>
-              Relajante<br>
-              y aromático
-            </p>
+            <a href="#catalogo">
+                Catálogo
+            </a>
 
-            <div class="price">$80</div>
+            <a href="#proceso">
+                Proceso artesanal
+            </a>
+
+            <a href="#contacto">
+                Contacto
+            </a>
+
+        </nav>
+
+
+        <!-- CONTENIDO CENTRAL -->
+
+        <div class="welcome-content">
+
+
+            <!-- LOGO -->
+
+            <img
+                src="images/portada.jpg"
+                alt="Logo Levanna"
+                class="welcome-logo"
+            >
+
+
+            <div
+                class="welcome-divider"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- SLOGAN -->
+
+            <h1 class="welcome-slogan">
+
+                “Sensación fresca,
+
+                <span>
+                    Piel al natural
+                </span>”
+
+            </h1>
+
+
+            <!-- BOTÓN CATÁLOGO -->
 
             <button
-              type="button"
-              onclick="addToCart('Lavanda', 80)"
+                id="catalogBtn"
+                class="catalog-btn"
+                type="button"
+                aria-expanded="false"
             >
-              Agregar 🛒
+
+                Ver productos
+
+                <span class="catalog-arrow">
+                    ↓
+                </span>
+
             </button>
-          </div>
 
-        </article>
 
-        <!-- AVENA -->
-        <article class="product-card">
+            <!-- CATÁLOGO DESPLEGABLE -->
 
-          <img
-            src="images/Avena-con-miel.jpg"
-            alt="Jabón de Avena con Miel"
-          >
-
-          <div class="product-info">
-            <h3>Avena con Miel</h3>
-
-            <p>
-              Nutrición<br>
-              y suavidad
-            </p>
-
-            <div class="price">$80</div>
-
-            <button
-              type="button"
-              onclick="addToCart('Avena con Miel', 80)"
+            <div
+                id="catalogList"
+                class="catalog-list"
             >
-              Agregar 🛒
-            </button>
-          </div>
 
-        </article>
+                <a href="#piel">
 
-        <!-- CAFÉ -->
-        <article class="product-card">
+                    <span>
+                        Tu piel, Tu jabón
+                    </span>
 
-          <img
-            src="images/Cafe-con-Canela.jpg"
-            alt="Jabón de Café con Canela"
-          >
+                    <strong>
+                        →
+                    </strong>
 
-          <div class="product-info">
-            <h3>Café con Canela</h3>
+                </a>
 
-            <p>
-              Exfoliación<br>
-              natural
-            </p>
 
-            <div class="price">$80</div>
+                <a href="#celebraciones">
 
-            <button
-              type="button"
-              onclick="addToCart('Café con Canela', 80)"
-            >
-              Agregar 🛒
-            </button>
-          </div>
+                    <span>
+                        Celebraciones y Recuerdos
+                    </span>
 
-        </article>
+                    <strong>
+                        →
+                    </strong>
 
-        <!-- CÚRCUMA -->
-        <article class="product-card">
+                </a>
 
-          <img
-            src="images/Curcuma.jpg"
-            alt="Jabón de Cúrcuma"
-          >
 
-          <div class="product-info">
-            <h3>Cúrcuma</h3>
+                <a href="#temporada">
 
-            <p>
-              Frescura y<br>
-              bienestar
-            </p>
+                    <span>
+                        Jabones de Temporada
+                    </span>
 
-            <div class="price">$80</div>
+                    <strong>
+                        →
+                    </strong>
 
-            <button
-              type="button"
-              onclick="addToCart('Cúrcuma', 80)"
-            >
-              Agregar 🛒
-            </button>
-          </div>
+                </a>
 
-        </article>
 
-        <!-- CORAZÓN -->
-        <article class="product-card">
+                <a href="#esotericos">
 
-          <span class="product-badge">
-            Nuevo
-          </span>
+                    <span>
+                        Esotéricos
+                    </span>
 
-          <img
-            src="images/Corazon.jpg"
-            alt="Jabón en forma de corazón"
-          >
+                    <strong>
+                        →
+                    </strong>
 
-          <div class="product-info">
-            <h3>Corazón</h3>
+                </a>
 
-            <p>
-              Edición<br>
-              especial
-            </p>
 
-            <div class="price">$80</div>
+                <a href="#accesorios">
 
-            <button
-              type="button"
-              onclick="addToCart('Corazón', 80)"
-            >
-              Agregar 🛒
-            </button>
-          </div>
+                    <span>
+                        Accesorios para tu jabón
+                    </span>
 
-        </article>
+                    <strong>
+                        →
+                    </strong>
 
-        <!-- TERAPÉUTICO -->
-        <article class="product-card">
+                </a>
 
-          <img
-            src="images/Terapeutico2.jpg"
-            alt="Jabón Terapéutico"
-          >
-
-          <div class="product-info">
-            <h3>Terapéutico</h3>
-
-            <p>
-              Bienestar<br>
-              para tu día
-            </p>
-
-            <div class="price">$80</div>
-
-            <button
-              type="button"
-              onclick="addToCart('Terapéutico', 80)"
-            >
-              Agregar 🛒
-            </button>
-          </div>
-
-        </article>
-
-      </div>
-
-      <a href="#productos" class="all-products-btn">
-        Ver todos los jabones
-      </a>
-
-    </section>
-
-    <!-- BENEFICIOS -->
-    <section class="benefits" id="beneficios">
-
-      <article class="benefit-card">
-        <div class="benefit-icon">🌿</div>
-
-        <div>
-          <h3>Ingredientes Naturales</h3>
-
-          <p>
-            Solo lo mejor de la naturaleza para tu piel.
-          </p>
-        </div>
-      </article>
-
-      <article class="benefit-card">
-        <div class="benefit-icon">🐰</div>
-
-        <div>
-          <h3>Libre de Crueldad</h3>
-
-          <p>
-            No testeamos en animales, solo amor.
-          </p>
-        </div>
-      </article>
-
-      <article class="benefit-card">
-        <div class="benefit-icon">🤲</div>
-
-        <div>
-          <h3>Hecho a Mano</h3>
-
-          <p>
-            Cada jabón es único, hecho con dedicación.
-          </p>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- OPINIONES -->
-    <section class="reviews" id="opiniones">
-
-      <div class="section-heading">
-        <p class="eyebrow">
-          Lo que dicen nuestras clientas
-        </p>
-
-        <h2>Opiniones que nos inspiran</h2>
-      </div>
-
-      <div class="reviews-grid">
-
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-
-          <p>
-            “Los jabones huelen increíble y se sienten naturales.”
-          </p>
-
-          <div class="review-author">
-            <div class="review-avatar">M</div>
-
-            <div>
-              <strong>Mariana G.</strong>
-              <span>León, Guanajuato</span>
             </div>
-          </div>
-        </article>
 
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
 
-          <p>
-            “Mi piel sensible ha mejorado mucho desde que los uso.”
-          </p>
-
-          <div class="review-author">
-            <div class="review-avatar">A</div>
-
-            <div>
-              <strong>Andrea R.</strong>
-              <span>Querétaro</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-
-          <p>
-            “Excelente para regalo, se ve muy elegante.”
-          </p>
-
-          <div class="review-author">
-            <div class="review-avatar">S</div>
-
-            <div>
-              <strong>Sofía L.</strong>
-              <span>Puebla</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- CUPÓN -->
-    <section class="discount-section">
-
-      <div class="nature-message">
-        <h2>
-          Respira profundo,<br>
-          relájate y disfruta el<br>
-          poder de lo natural.
-        </h2>
-
-        <div class="small-divider">
-          <span></span>
-          🌿
-          <span></span>
         </div>
-      </div>
-
-      <div class="coupon-card">
-        <div class="gift-icon">🎁</div>
-
-        <div class="coupon-content">
-          <h3>10% de descuento</h3>
-
-          <p>en tu primera compra</p>
-
-          <button
-            type="button"
-            class="coupon-btn"
-            data-coupon="LEVANNA10"
-          >
-            Usar cupón: LEVANNA10
-          </button>
-        </div>
-      </div>
 
     </section>
 
-  </main>
 
-  <!-- FOOTER -->
-  <footer id="contacto">
 
-    <div class="footer-brand">
-      <h2>LEVANNA</h2>
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ====================================================== -->
 
-      <p>by Irene Herrera</p>
+    <main>
 
-      <span>
-        Sensación fresca,<br>
-        piel al natural.
-      </span>
+
+        <!-- =====================================================
+             CATÁLOGO
+        ====================================================== -->
+
+        <section
+            class="catalog-section"
+            id="catalogo"
+        >
+
+
+            <!-- ENCABEZADO -->
+
+            <div class="catalog-heading">
+
+                <p class="section-small">
+                    CATÁLOGO LEVANNA
+                </p>
+
+                <h2>
+                    Encuentra algo especial para ti
+                </h2>
+
+                <p>
+                    Descubre nuestras líneas de jabones
+                    artesanales creadas para el cuidado
+                    personal y para acompañar momentos
+                    especiales.
+                </p>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 01 TU PIEL, TU JABÓN
+            ====================================================== -->
+
+            <section
+                class="catalog-category"
+                id="piel"
+            >
+
+
+                <div class="category-heading">
+
+                    <span class="category-number">
+                        01
+                    </span>
+
+
+                    <div>
+
+                        <p class="category-small">
+                            CUIDADO PERSONAL
+                        </p>
+
+                        <h3>
+                            Tu piel, Tu jabón
+                        </h3>
+
+                        <p>
+                            Jabones artesanales pensados
+                            para acompañar el cuidado de
+                            tu piel todos los días.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCTOS -->
+
+                <div class="category-products">
+
+
+                    <!-- =====================================
+                         LAVANDA
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/lavanda.jpg"
+                            alt="Jabón artesanal de Lavanda Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Lavanda
+                            </h4>
+
+                            <p class="product-description">
+                                Aroma suave y relajante para acompañar
+                                tu rutina diaria de cuidado.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Lavanda"
+                                    data-price="60"
+                                    data-description="Aroma suave y relajante para acompañar tu rutina diaria de cuidado."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Lavanda"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =====================================
+                         MIEL
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/miel.jpg"
+                            alt="Jabón artesanal de Miel Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Miel
+                            </h4>
+
+                            <p class="product-description">
+                                Jabón artesanal de miel pensado para
+                                humectar, suavizar y cuidar la piel.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Miel"
+                                    data-price="60"
+                                    data-description="Jabón artesanal de miel pensado para humectar, suavizar y cuidar la piel."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Miel"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =====================================
+                         CAFÉ
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/cafe.jpg"
+                            alt="Jabón artesanal de Café Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Café
+                            </h4>
+
+                            <p class="product-description">
+                                Jabón artesanal de café con efecto exfoliante
+                                para complementar tu rutina de cuidado personal.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Café"
+                                    data-price="60"
+                                    data-description="Jabón artesanal de café con efecto exfoliante para complementar tu rutina de cuidado personal."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Café"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =====================================
+                         CÚRCUMA
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/curcuma.jpg"
+                            alt="Jabón artesanal de Cúrcuma Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Cúrcuma
+                            </h4>
+
+                            <p class="product-description">
+                                Jabón artesanal de cúrcuma pensado para
+                                iluminar la piel y complementar tu rutina de cuidado.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Cúrcuma"
+                                    data-price="60"
+                                    data-description="Jabón artesanal de cúrcuma pensado para iluminar la piel y complementar tu rutina de cuidado."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Cúrcuma"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =====================================
+                         ARROZ
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/arroz.jpg"
+                            alt="Jabón artesanal de Arroz Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Arroz
+                            </h4>
+
+                            <p class="product-description">
+                                Jabón artesanal de arroz pensado para
+                                acompañar una limpieza suave y el cuidado diario de la piel.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Arroz"
+                                    data-price="60"
+                                    data-description="Jabón artesanal de arroz pensado para acompañar una limpieza suave y el cuidado diario de la piel."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Arroz"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =====================================
+                         MENTA
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/menta.jpg"
+                            alt="Jabón artesanal de Menta Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Menta
+                            </h4>
+
+                            <p class="product-description">
+                                Jabón artesanal de menta con una sensación
+                                fresca para complementar tu rutina diaria.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Menta"
+                                    data-price="60"
+                                    data-description="Jabón artesanal de menta con una sensación fresca para complementar tu rutina diaria."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Menta"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =====================================
+                         ROMERO
+                    ====================================== -->
+
+                    <article class="product-card">
+
+                        <img
+                            src="images/productos/romero.jpg"
+                            alt="Jabón artesanal de Romero Levanna"
+                            class="product-image"
+                        >
+
+                        <div class="product-content">
+
+                            <p class="product-type">
+                                CUIDADO PERSONAL
+                            </p>
+
+                            <h4>
+                                Romero
+                            </h4>
+
+                            <p class="product-description">
+                                Jabón artesanal de romero con aroma herbal,
+                                pensado para brindar una sensación fresca y natural.
+                            </p>
+
+                            <span class="product-price">
+                                $60 / 100 g
+                            </span>
+
+
+                            <div class="product-actions">
+
+                                <button
+                                    class="product-btn details-btn"
+                                    type="button"
+                                    data-name="Romero"
+                                    data-price="60"
+                                    data-description="Jabón artesanal de romero con aroma herbal, pensado para brindar una sensación fresca y natural."
+                                >
+                                    Ver jabón
+                                </button>
+
+
+                                <button
+                                    class="add-cart-btn"
+                                    type="button"
+                                    data-name="Romero"
+                                    data-price="60"
+                                >
+                                    Agregar al carrito
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+                 02 CELEBRACIONES Y RECUERDOS
+            ====================================================== -->
+
+            <section
+                class="catalog-category"
+                id="celebraciones"
+            >
+
+
+                <div class="category-heading">
+
+                    <span class="category-number">
+                        02
+                    </span>
+
+
+                    <div>
+
+                        <p class="category-small">
+                            DETALLES PERSONALIZADOS
+                        </p>
+
+                        <h3>
+                            Celebraciones y Recuerdos
+                        </h3>
+
+                        <p>
+                            Detalles artesanales creados
+                            para acompañar momentos especiales
+                            y convertirse en un recuerdo diferente.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="celebration-grid">
+
+
+                    <!-- BODAS -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ♡
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Bodas
+                        </h4>
+
+                        <p>
+                            Detalles artesanales para agradecer
+                            a tus invitados y recordar un día especial.
+                        </p>
+
+                    </article>
+
+
+                    <!-- BABY SHOWER -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ✦
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Baby Shower
+                        </h4>
+
+                        <p>
+                            Recuerdos hechos a mano para celebrar
+                            la llegada de alguien muy especial.
+                        </p>
+
+                    </article>
+
+
+                    <!-- BAUTIZO -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ♡
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Bautizo
+                        </h4>
+
+                        <p>
+                            Un detalle delicado y artesanal
+                            para compartir con familiares e invitados.
+                        </p>
+
+                    </article>
+
+
+                    <!-- 3 AÑOS -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ✧
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            3 años
+                        </h4>
+
+                        <p>
+                            Recuerdos creados especialmente
+                            para una celebración llena de significado.
+                        </p>
+
+                    </article>
+
+
+                    <!-- CONFIRMACIÓN -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ✦
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Confirmación
+                        </h4>
+
+                        <p>
+                            Jabones artesanales para conservar
+                            un recuerdo diferente de este momento.
+                        </p>
+
+                    </article>
+
+
+                    <!-- PRIMERA COMUNIÓN -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ♡
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Primera Comunión
+                        </h4>
+
+                        <p>
+                            Detalles elegantes que pueden adaptarse
+                            al estilo y presentación de tu celebración.
+                        </p>
+
+                    </article>
+
+
+                    <!-- XV AÑOS -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ✦
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            XV años
+                        </h4>
+
+                        <p>
+                            Un recuerdo artesanal para complementar
+                            una celebración inolvidable.
+                        </p>
+
+                    </article>
+
+
+                    <!-- DESPEDIDA -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ♡
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Despedida de soltera
+                        </h4>
+
+                        <p>
+                            Detalles originales y personalizados
+                            para compartir con amigas e invitadas.
+                        </p>
+
+                    </article>
+
+
+                    <!-- CUMPLEAÑOS -->
+
+                    <article class="celebration-card">
+
+                        <span class="celebration-icon">
+                            ✧
+                        </span>
+
+                        <p class="celebration-label">
+                            PERSONALIZABLE
+                        </p>
+
+                        <h4>
+                            Cumpleaños
+                        </h4>
+
+                        <p>
+                            Recuerdos artesanales adaptados
+                            al estilo de cada celebración.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+                 03 JABONES DE TEMPORADA
+            ====================================================== -->
+
+            <section
+                class="catalog-category"
+                id="temporada"
+            >
+
+
+                <div class="category-heading">
+
+                    <span class="category-number">
+                        03
+                    </span>
+
+
+                    <div>
+
+                        <p class="category-small">
+                            EDICIONES ESPECIALES
+                        </p>
+
+                        <h3>
+                            Jabones de Temporada
+                        </h3>
+
+                        <p>
+                            Colecciones creadas especialmente
+                            para distintas épocas del año.
+                            Aquí aparecerán únicamente los
+                            jabones disponibles en cada temporada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="season-grid">
+
+                    <article class="season-card">
+
+                        <div class="season-symbol">
+                            ✦
+                        </div>
+
+                        <p class="season-label">
+                            COLECCIÓN TEMPORAL
+                        </p>
+
+                        <h4>
+                            Próxima temporada
+                        </h4>
+
+                        <p>
+                            Aquí aparecerán los jabones especiales
+                            disponibles únicamente durante ciertas
+                            fechas o temporadas.
+                        </p>
+
+                        <span class="season-status">
+                            Próximamente
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+                 04 ESOTÉRICOS
+            ====================================================== -->
+
+            <section
+                class="catalog-category"
+                id="esotericos"
+            >
+
+
+                <div class="category-heading">
+
+                    <span class="category-number">
+                        04
+                    </span>
+
+
+                    <div>
+
+                        <p class="category-small">
+                            INTENCIÓN Y ENERGÍA
+                        </p>
+
+                        <h3>
+                            Esotéricos
+                        </h3>
+
+                        <p>
+                            Una línea especial de jabones
+                            artesanales inspirados en diferentes
+                            intenciones, aromas y conceptos simbólicos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="esoteric-grid">
+
+                    <article class="esoteric-card">
+
+                        <div class="esoteric-symbol">
+                            ☾
+                        </div>
+
+                        <p class="esoteric-label">
+                            COLECCIÓN ESPECIAL
+                        </p>
+
+                        <h4>
+                            Línea Esotérica
+                        </h4>
+
+                        <p>
+                            Aquí encontrarás jabones artesanales
+                            creados con distintas intenciones,
+                            aromas y conceptos simbólicos.
+                        </p>
+
+                        <span class="esoteric-status">
+                            Próximamente
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+                 05 ACCESORIOS PARA TU JABÓN
+            ====================================================== -->
+
+            <section
+                class="catalog-category accessories-category"
+                id="accesorios"
+            >
+
+                <div class="category-heading">
+
+                    <span class="category-number">
+                        05
+                    </span>
+
+                    <div>
+
+                        <p class="category-small">
+                            COMPLEMENTOS DE CUIDADO
+                        </p>
+
+                        <h3>
+                            Accesorios para tu jabón
+                        </h3>
+
+                        <p>
+                            Complementos prácticos para conservar,
+                            transportar y disfrutar tus jabones Levanna.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="accessory-grid">
+
+                    <article class="accessory-card">
+
+                        <div class="accessory-icon" aria-hidden="true">
+                            ♧
+                        </div>
+
+                        <p class="accessory-label">
+                            CUIDADO DIARIO
+                        </p>
+
+                        <h4>
+                            Jaboneras
+                        </h4>
+
+                        <p>
+                            Mantén tu jabón elevado y permite que
+                            escurra el agua entre cada uso.
+                        </p>
+
+                        <a
+                            class="accessory-btn"
+                            href="https://wa.me/524776358516?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20precio%20de%20las%20jaboneras%20para%20jab%C3%B3n%20Levanna."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Consultar disponibilidad
+                        </a>
+
+                    </article>
+
+                    <article class="accessory-card">
+
+                        <div class="accessory-icon" aria-hidden="true">
+                            ✧
+                        </div>
+
+                        <p class="accessory-label">
+                            EXFOLIACIÓN
+                        </p>
+
+                        <h4>
+                            Bolsas exfoliantes
+                        </h4>
+
+                        <p>
+                            Un complemento práctico para crear espuma
+                            y aprovechar mejor tu jabón.
+                        </p>
+
+                        <a
+                            class="accessory-btn"
+                            href="https://wa.me/524776358516?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20precio%20de%20las%20bolsas%20exfoliantes%20Levanna."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Consultar disponibilidad
+                        </a>
+
+                    </article>
+
+                    <article class="accessory-card">
+
+                        <div class="accessory-icon" aria-hidden="true">
+                            ◇
+                        </div>
+
+                        <p class="accessory-label">
+                            PARA LLEVAR
+                        </p>
+
+                        <h4>
+                            Estuches de viaje
+                        </h4>
+
+                        <p>
+                            Transporta tu jabón de forma práctica
+                            cuando salgas de casa o viajes.
+                        </p>
+
+                        <a
+                            class="accessory-btn"
+                            href="https://wa.me/524776358516?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20precio%20de%20los%20estuches%20de%20viaje%20Levanna."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Consultar disponibilidad
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <p class="accessory-note">
+                    Consulta por WhatsApp los modelos disponibles y sus precios.
+                </p>
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROCESO ARTESANAL
+        ====================================================== -->
+
+        <section
+            class="process-section"
+            id="proceso"
+        >
+
+
+            <div class="process-heading">
+
+                <p class="section-small">
+                    HECHO CON CUIDADO
+                </p>
+
+                <h2>
+                    Nuestro proceso artesanal
+                </h2>
+
+                <p>
+                    Cada jabón Levanna pasa por un proceso
+                    cuidado en el que cada detalle importa,
+                    desde la preparación hasta su presentación final.
+                </p>
+
+            </div>
+
+
+            <div class="process-grid">
+
+
+                <article class="process-card">
+
+                    <span class="process-number">
+                        01
+                    </span>
+
+                    <div class="process-icon">
+                        🌿
+                    </div>
+
+                    <h3>
+                        Selección
+                    </h3>
+
+                    <p>
+                        Elegimos cuidadosamente los ingredientes
+                        que formarán parte de cada jabón.
+                    </p>
+
+                </article>
+
+
+
+                <article class="process-card">
+
+                    <span class="process-number">
+                        02
+                    </span>
+
+                    <div class="process-icon">
+                        ✦
+                    </div>
+
+                    <h3>
+                        Preparación
+                    </h3>
+
+                    <p>
+                        Cada mezcla se prepara artesanalmente
+                        cuidando aromas, textura y presentación.
+                    </p>
+
+                </article>
+
+
+
+                <article class="process-card">
+
+                    <span class="process-number">
+                        03
+                    </span>
+
+                    <div class="process-icon">
+                        ♡
+                    </div>
+
+                    <h3>
+                        Elaboración
+                    </h3>
+
+                    <p>
+                        Los jabones toman forma de manera cuidadosa,
+                        respetando el estilo de cada colección.
+                    </p>
+
+                </article>
+
+
+
+                <article class="process-card">
+
+                    <span class="process-number">
+                        04
+                    </span>
+
+                    <div class="process-icon">
+                        ✧
+                    </div>
+
+                    <h3>
+                        Presentación
+                    </h3>
+
+                    <p>
+                        Cada pieza recibe los últimos detalles
+                        antes de estar lista para llegar a tus manos.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+
+            <div class="process-quote">
+
+                <span>
+                    “
+                </span>
+
+                <p>
+                    Hecho a mano, pensado para disfrutarse
+                    en cada detalle.
+                </p>
+
+                <span>
+                    ”
+                </span>
+
+            </div>
+
+
+
+            <!-- GUÍA DE CUIDADO Y USO -->
+
+            <section class="care-guide" aria-labelledby="careGuideTitle">
+
+                <div class="care-guide-heading">
+
+                    <p class="section-small">
+                        CUIDADO LEVANNA
+                    </p>
+
+                    <h3 id="careGuideTitle">
+                        Guía de cuidado y uso
+                    </h3>
+
+                    <p>
+                        Pequeños hábitos ayudan a conservar mejor tu jabón
+                        entre cada uso.
+                    </p>
+
+                </div>
+
+                <div class="care-guide-grid">
+
+                    <article class="care-guide-card">
+                        <span class="care-guide-number">01</span>
+                        <div>
+                            <h4>Déjalo secar</h4>
+                            <p>Después de usarlo, colócalo en un lugar donde pueda escurrir y secarse entre usos.</p>
+                        </div>
+                    </article>
+
+                    <article class="care-guide-card">
+                        <span class="care-guide-number">02</span>
+                        <div>
+                            <h4>Usa una jabonera con drenaje</h4>
+                            <p>Elige una superficie que permita salir al agua. Evita dejar el jabón sobre agua estancada.</p>
+                        </div>
+                    </article>
+
+                    <article class="care-guide-card">
+                        <span class="care-guide-number">03</span>
+                        <div>
+                            <h4>Evita la humedad constante</h4>
+                            <p>No lo guardes mojado en recipientes cerrados ni lo dejes permanentemente dentro de la ducha.</p>
+                        </div>
+                    </article>
+
+                    <article class="care-guide-card">
+                        <span class="care-guide-number">04</span>
+                        <div>
+                            <h4>Guarda las barras sin usar</h4>
+                            <p>Conserva los jabones en un sitio fresco, seco y ventilado, lejos de la humedad y del sol directo prolongado.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CONTACTO
+        ====================================================== -->
+
+        <section
+            class="contact-section"
+            id="contacto"
+        >
+
+
+            <div class="contact-heading">
+
+                <p class="section-small">
+                    ESTAMOS PARA TI
+                </p>
+
+                <h2>
+                    Hablemos
+                </h2>
+
+                <p>
+                    ¿Tienes alguna duda, quieres hacer un pedido
+                    o necesitas información sobre nuestros jabones?
+                    Escríbenos y con gusto te atendemos.
+                </p>
+
+            </div>
+
+
+            <div class="contact-grid">
+
+
+                <!-- WHATSAPP -->
+
+                <article class="contact-card">
+
+                    <div class="contact-icon">
+                        💬
+                    </div>
+
+                    <p class="contact-label">
+                        ATENCIÓN DIRECTA
+                    </p>
+
+                    <h3>
+                        WhatsApp
+                    </h3>
+
+                    <p>
+                        Escríbenos para resolver dudas,
+                        consultar disponibilidad o hacer tu pedido.
+                    </p>
+
+                    <a
+                        href="https://wa.me/524776358516?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20jabones%20Levanna."
+                        class="contact-btn whatsapp-contact"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Enviar mensaje
+                    </a>
+
+                </article>
+
+
+                <!-- UBICACIÓN -->
+
+                <article class="contact-card">
+
+                    <div class="contact-icon">
+                        ♧
+                    </div>
+
+                    <p class="contact-label">
+                        UBICACIÓN
+                    </p>
+
+                    <h3>
+                        León, Guanajuato
+                    </h3>
+
+                    <p>
+                        Levanna es una marca artesanal
+                        creada con dedicación y atención
+                        en cada detalle.
+                    </p>
+
+                </article>
+
+
+                <!-- REDES -->
+
+                <article class="contact-card">
+
+                    <div class="contact-icon">
+                        ✦
+                    </div>
+
+                    <p class="contact-label">
+                        SÍGUENOS
+                    </p>
+
+                    <h3>
+                        Redes sociales
+                    </h3>
+
+                    <p>
+                        Muy pronto podrás conocer nuevas
+                        colecciones, temporadas y productos
+                        desde nuestras redes.
+                    </p>
+
+                    <span class="coming-soon">
+                        Próximamente
+                    </span>
+
+                </article>
+
+
+            </div>
+
+
+            <div class="contact-message">
+
+                <span>
+                    🌿
+                </span>
+
+                <p>
+                    Gracias por elegir productos
+                    hechos con dedicación.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         DETALLE DEL PRODUCTO
+    ====================================================== -->
+
+    <div
+        id="productModal"
+        class="product-modal"
+        aria-hidden="true"
+    >
+
+        <div class="product-modal-backdrop"></div>
+
+
+        <div class="product-modal-content">
+
+            <button
+                id="closeProductModal"
+                class="product-modal-close"
+                type="button"
+                aria-label="Cerrar detalle"
+            >
+                ×
+            </button>
+
+
+            <p class="product-modal-small">
+                JABÓN ARTESANAL
+            </p>
+
+
+            <h2 id="modalProductName">
+                Jabón
+            </h2>
+
+
+            <p
+                id="modalProductDescription"
+                class="product-modal-description"
+            >
+                Descripción del producto.
+            </p>
+
+
+            <div class="product-modal-divider"></div>
+
+
+            <div class="product-modal-info">
+
+
+                <div>
+
+                    <span>
+                        Precio por 100 g
+                    </span>
+
+                    <strong id="modalProductPrice">
+                        $0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Elaboración
+                    </span>
+
+                    <strong>
+                        Artesanal
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="product-modal-note">
+
+                <h3>
+                    Cuidado Levanna
+                </h3>
+
+                <p>
+                    Cada jabón es elaborado cuidadosamente
+                    para acompañar tu rutina de cuidado personal.
+                </p>
+
+            </div>
+
+
+            <button
+                id="modalAddBtn"
+                class="modal-add-btn"
+                type="button"
+            >
+                Agregar al carrito
+            </button>
+
+
+        </div>
+
     </div>
 
-    <div class="footer-column">
-      <h3>Enlaces</h3>
 
-      <a href="#inicio">Inicio</a>
-      <a href="#productos">Productos</a>
-      <a href="#beneficios">Beneficios</a>
-      <a href="#contacto">Contacto</a>
-    </div>
 
-    <div class="footer-column">
-      <h3>Contacto</h3>
-
-      <p>📍 León, Guanajuato</p>
-      <p>📱 +52 477 635 8516</p>
-      <p>💬 Pedidos por WhatsApp</p>
-    </div>
-
-    <div class="footer-column">
-      <h3>Envíos y pagos</h3>
-
-      <p>🚚 Envíos a todo México</p>
-      <p>🔒 Pago seguro</p>
-      <p>🤍 Atención personalizada</p>
-    </div>
-
-  </footer>
-
-  <!-- CARRITO -->
-  <aside id="cartPanel" class="cart-panel">
+    <!-- =====================================================
+         BOTÓN FLOTANTE DEL CARRITO
+    ====================================================== -->
 
     <button
-      id="closeCartBtn"
-      class="close-cart"
-      type="button"
-      aria-label="Cerrar carrito"
+        id="cartBtn"
+        class="cart-float-btn"
+        type="button"
+        aria-label="Abrir carrito"
     >
-      ✕
+
+        🛒
+
+        <span id="cartCount">
+            0
+        </span>
+
     </button>
 
-    <h2>Tu pedido</h2>
 
-    <div id="cartItems"></div>
 
-    <h3 id="cartTotal">
-      Total: $0
-    </h3>
+    <!-- =====================================================
+         CARRITO LATERAL
+    ====================================================== -->
 
-    <button
-      id="whatsappBtn"
-      type="button"
-      class="checkout-btn"
+    <aside
+        id="cartPanel"
+        class="cart-panel"
+        aria-hidden="true"
     >
-      Pedir por WhatsApp
-    </button>
 
-  </aside>
 
-  <!-- WHATSAPP FLOTANTE -->
-<a
-  href="https://wa.me/524776358516?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20jabones%20Levanna.%20%C2%BFMe%20pueden%20ayudar%3F"
-  class="whatsapp-float"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Contactar por WhatsApp"
->
-  💬
-</a>
+        <div class="cart-header">
 
-  <script src="app.js"></script>
+            <div>
+
+                <p class="cart-small">
+                    LEVANNA
+                </p>
+
+                <h2>
+                    Tu carrito
+                </h2>
+
+            </div>
+
+
+            <button
+                id="closeCartBtn"
+                class="close-cart-btn"
+                type="button"
+                aria-label="Cerrar carrito"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <!-- PRODUCTOS DEL CARRITO -->
+
+        <div
+            id="cartItems"
+            class="cart-items"
+        >
+
+            <div class="empty-cart">
+
+                <span>
+                    🌿
+                </span>
+
+                <p>
+                    Tu carrito está vacío.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TOTAL -->
+
+        <div class="cart-summary">
+
+            <div class="cart-total-row">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="cartTotal">
+                    $0
+                </strong>
+
+            </div>
+
+
+            <button
+                id="checkoutBtn"
+                class="checkout-btn"
+                type="button"
+            >
+                Continuar pedido
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- FONDO OSCURO DEL CARRITO -->
+
+    <div
+        id="cartOverlay"
+        class="cart-overlay"
+    ></div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="app.js"></script>
+
+
 </body>
+
 </html>
